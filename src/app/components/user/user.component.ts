@@ -22,7 +22,6 @@ interface Employee{
 export class UserComponent implements OnInit {
 
   employee: Employee[]=[];
-  getEmployeeById: Employee[]=[];
   newEmployee:Employee={name:'', department:'', email: '',status:'',roles:''};
   editEmployee:Employee | null =null;
 
@@ -43,15 +42,6 @@ export class UserComponent implements OnInit {
 
   }
 
-  // getEmployees(){
-  //   this.http.get<Employee[]>(`http://localhost:8080/api/employees/${id}`)
-  //   .subscribe({
-  //     next:(data)=> this.employee=data,
-  //     error: (err)=> console.log("Error fetching the employee",err)
-      
-  //   });
-
-  // }
 
   // addEmployee() {
   //   if (!this.newEmployee.department || !this.newEmployee.status) return;
