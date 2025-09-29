@@ -1,0 +1,38 @@
+<!-- table.component.html -->
+<div class="overflow-x-auto">
+  <table class="min-w-full border border-gray-200" role="table" aria-label="User information table">
+    <thead class="bg-gray-100">
+      <tr>
+        <th scope="col" class="px-4 py-2 text-left text-gray-700 font-medium">ID</th>
+        <th scope="col" class="px-4 py-2 text-left text-gray-700 font-medium">Name</th>
+        <th scope="col" class="px-4 py-2 text-left text-gray-700 font-medium">Email</th>
+        <th scope="col" class="px-4 py-2 text-left text-gray-700 font-medium">Department</th>
+        <th scope="col" class="px-4 py-2 text-left text-gray-700 font-medium">Status</th>
+        <th scope="col" class="px-4 py-2 text-left text-gray-700 font-medium">Role</th>
+                <th scope="col" class="px-4 py-2 text-left text-gray-700 font-medium">Info</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of employee" class="border-b hover:bg-gray-50 focus-within:bg-gray-50">
+        <td class="px-4 py-2" role="cell">{{ user.id }}</td>
+        <td class="px-4 py-2" role="cell">{{ user.name }}</td>
+        <td class="px-4 py-2" role="cell">{{ user.email }}</td>
+        <td class="px-4 py-2" role="cell">{{ user.department }}</td>
+        <td class="px-4 py-2" role="cell">{{ user.status }}</td>
+
+        <td class="px-4 py-2" role="cell">{{ user.roles }}</td>
+        <td  class="px-4 py-2" role="cell"><button>Details</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div >
+
+    
+    
+
+
+    
+
+</div>
