@@ -1,92 +1,71 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-
-
-interface Employee{
-  id?: number;
-  name: string;
-  department: string;
-  email: string;
-  status: string;
-  roles:string;
-
-} 
+import { Employee } from 'src/app/core/models/employee.model';
+import { EmployeeService } from 'src/app/core/services/employee.service';
 
 @Component({
   selector: 'app-user',
   templateUrl: './user.component.html',
-  styleUrls: ['./user.component.css']
+  styleUrls: ['./user.component.css'],
 })
-
-
 export class UserComponent implements OnInit {
+  employees: Employee[] = [];
+  filteredEmployees: Employee[] = [];
+  selectedDepartment = '';
+  sortField: 'name' | 'status' = 'name';
+  sortDirection: 'asc' | 'desc' = 'asc';
 
-  employee: Employee[]=[];
-  newEmployee:Employee={name:'', department:'', email: '',status:'',roles:''};
-  editEmployee:Employee | null =null;
+  constructor(private employeeService: EmployeeService) {}
 
-
-  constructor(private http: HttpClient) {}
-
-  ngOnInit(): void {
-      this.fetchEmployees();
+  ngOnInit() {
+    this.loadEmployees();
   }
 
-  fetchEmployees(){
-    this.http.get<Employee[]>('http://localhost:8080/api/employees')
-    .subscribe({
-      next:(data)=> this.employee=data,
-      error: (err)=> console.log("Error fetching the employee",err)
-      
+  async loadEmployees() {
+    try {
+      this.employees = await this.employeeService.getEmployees();
+      this.applyFilterAndSort();
+    } catch (err: any) {
+      alert(err);
+    }
+  }
+
+  applyFilterAndSort() {
+    // Filter by department
+    this.filteredEmployees = this.selectedDepartment
+      ? this.employees.filter(e => e.department.toLowerCase().includes(this.selectedDepartment.toLowerCase()))
+      : [...this.employees];
+
+    // Sort
+    this.filteredEmployees.sort((a, b) => {
+      let valA = a[this.sortField], valB = b[this.sortField];
+      if (this.sortField === 'name') {
+        valA = valA.toLowerCase(); valB = valB.toLowerCase();
+      }
+      if (valA < valB) return this.sortDirection === 'asc' ? -1 : 1;
+      if (valA > valB) return this.sortDirection === 'asc' ? 1 : -1;
+      return 0;
     });
+  }
 
+  onDepartmentFilterChange(event: any) {
+    this.selectedDepartment = event.target.value;
+    this.applyFilterAndSort();
+  }
+
+  changeSort(field: 'name' | 'status') {
+    if (this.sortField === field) {
+      this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+    } else {
+      this.sortField = field;
+      this.sortDirection = 'asc';
+    }
+    this.applyFilterAndSort();
   }
 
 
-  // addEmployee() {
-  //   if (!this.newEmployee.department || !this.newEmployee.status) return;
-  //   this.http.post<Employee>('http://localhost:3000/students', this.newEmployee)
-  //     .subscribe({
-  //       next: (user) => {
-  //         this.employee.push(user);
-  //         this.newEmployee = { department: '', status: '' };
-  //       },
-  //       error: (err) => console.error('Error adding user', err)
-  //     });
-
-
-  startEdit(employee: Employee) {
-    this.editEmployee = { ...employee };
+  showDetails(id:number){
+    
   }
-
-  saveEdit() {
-    if (!this.editEmployee?.id) return;
-    this.http.put<Employee>(`http://localhost:3000/api/employees/${this.editEmployee.id}`, this.editEmployee)
-      .subscribe({
-        next: (updated) => {
-          const index = this.employee.findIndex(u => u.id === updated.id);
-          if (index > -1) this.employee[index] = updated;
-          this.editEmployee = null;
-        },
-        error: (err) => console.error('Error updating user', err)
-      });
   }
-
-  cancelEdit() {
-    this.editEmployee = null;
-  }
-  
-
-  }
-
-
-
-
-
-
-
-
-
-
-
 

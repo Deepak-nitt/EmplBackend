@@ -6,12 +6,14 @@ import { AppComponent } from './app.component';
 import { UserComponent } from './components/user/user.component';
 import { FormsModule } from '@angular/forms';
 import { HeaderComponent } from './components/header/header.component';
+import { EmployeeModalComponent } from './components/employee-modal/employee-modal.component';
 
 
 
 
 @NgModule({
-  declarations: [AppComponent, UserComponent, HeaderComponent],
+  declarations: [AppComponent, UserComponent, HeaderComponent,EmployeeModalComponent],
+
   imports: [
     BrowserModule,
     AppRoutingModule , FormsModule , HttpClientModule

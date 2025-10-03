@@ -1,0 +1,19 @@
+import { Injectable } from '@angular/core';
+import axios from 'axios';
+import { Employee } from '../models/employee.model';
+
+@Injectable({ providedIn: 'root' })
+export class EmployeeService {
+  private apiUrl = 'http://localhost:8080/api/employees';
+
+  async getEmployees(): Promise<Employee[]> {
+    try {
+      const res = await axios.get<Employee[]>(this.apiUrl);
+      return res.data;
+    } catch (err: any) {
+      throw err.response?.data || 'Failed to fetch employees';
+    }
+  }
+
+  
+}
