@@ -7,12 +7,13 @@ import { UserComponent } from './components/user/user.component';
 import { FormsModule } from '@angular/forms';
 import { HeaderComponent } from './components/header/header.component';
 import { EmployeeModalComponent } from './components/employee-modal/employee-modal.component';
+import { LeaderBoardComponent } from './components/leader-board/leader-board.component';
 
 
 
 
 @NgModule({
-  declarations: [AppComponent, UserComponent, HeaderComponent,EmployeeModalComponent],
+  declarations: [AppComponent, UserComponent, HeaderComponent,EmployeeModalComponent, LeaderBoardComponent],
 
   imports: [
     BrowserModule,

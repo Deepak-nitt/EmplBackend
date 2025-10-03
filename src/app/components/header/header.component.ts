@@ -1,25 +1,22 @@
-import { Component } from '@angular/core';
-import { HostBinding } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.css'],
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit {
   menuOpen = false;
-
-  toggleMenu() {
-    this.menuOpen = !this.menuOpen;
-  }
-
-  @HostBinding('class') className = '';
   darkMode = false;
 
   ngOnInit() {
     const saved = localStorage.getItem('theme');
     this.darkMode = saved === 'dark';
     this.updateTheme();
+  }
+
+  toggleMenu() {
+    this.menuOpen = !this.menuOpen;
   }
 
   toggleTheme() {
@@ -29,6 +26,11 @@ export class HeaderComponent {
   }
 
   updateTheme() {
-    this.className = this.darkMode ? 'dark' : '';
+    const html = document.documentElement; // <html> element
+    if (this.darkMode) {
+      html.classList.add('dark');
+    } else {
+      html.classList.remove('dark');
+    }
   }
 }

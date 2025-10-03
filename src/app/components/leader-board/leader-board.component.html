@@ -1,0 +1,42 @@
+<div
+  class="p-4 bg-white dark:bg-gray-800 rounded-lg shadow-md w-full max-w-md mx-auto"
+>
+  <h2 class="text-xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+    Department Leaderboard
+  </h2>
+
+  <ng-container *ngIf="isLoading">
+    <p class="text-gray-500 dark:text-gray-400">Loading...</p>
+  </ng-container>
+
+  <ng-container *ngIf="error">
+    <p class="text-red-500 dark:text-red-400">{{ error }}</p>
+  </ng-container>
+
+  <ul class="space-y-2" *ngIf="!isLoading && !error">
+    <li
+      *ngFor="let dept of departments"
+      class="flex justify-between items-center"
+    >
+      <span class="font-medium text-gray-800 dark:text-gray-200">{{
+        dept.department
+      }}</span>
+      <span
+        class="px-3 py-1 rounded-full text-white font-semibold"
+        [ngClass]="{
+          'bg-blue-500': dept.count <= 5,
+          'bg-green-500': dept.count > 5 && dept.count <= 10,
+          'bg-red-500': dept.count > 10
+        }"
+        [attr.aria-label]="
+          dept.department + ' has ' + dept.count + ' employees'
+        "
+      >
+        {{ dept.count }}
+      </span>
+    </li>
+  </ul>
+</div>
+
+
+

@@ -15,5 +15,36 @@ export class EmployeeService {
     }
   }
 
-  
+  async getEmployeeById(id: number): Promise<Employee> {
+    try {
+      const res = await axios.get<Employee>(`${this.apiUrl}/${id}`);
+      return res.data;
+    } catch (err: any) {
+      throw err.response?.data || 'Failed to fetch employee details';
+    }
+  }
+
+  async updateEmployee(emp: Employee): Promise<Employee> {
+    if (!emp.id) throw new Error('Employee ID is required for update');
+    try {
+      const res = await axios.put<Employee>(`${this.apiUrl}/${emp.id}`, emp);
+      return res.data;
+    } catch (err: any) {
+      throw err.response?.data || 'Failed to update employee';
+    }
+  }
+
+  // employee.service.ts
+  async getDepartmentCounts(): Promise<
+    { department: string; count: number }[]
+  > {
+    try {
+      const res = await axios.get<{ department: string; count: number }[]>(
+        `${this.apiUrl}/department-counts`
+      );
+      return res.data;
+    } catch (err: any) {
+      throw err.response?.data || 'Failed to fetch department counts';
+    }
+  }
 }

@@ -1,23 +1,42 @@
-import { Component } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges } from '@angular/core';
+import { Employee } from 'src/app/core/models/employee.model';
 
 @Component({
   selector: 'app-employee-modal',
   templateUrl: './employee-modal.component.html',
-  styleUrls: ['./employee-modal.component.css']
 })
-export class EmployeeModalComponent {
+export class EmployeeModalComponent implements OnChanges {
+  @Input() employee: Employee | null = null;
+  @Input() isOpen = false;
+  @Output() close = new EventEmitter<void>();
+  @Output() save = new EventEmitter<Employee>();
 
-  isOpen:boolean=false;
+  editableEmployee: Employee | null = null;
 
-  modalOpen(){
-    this.isOpen=true;
+  ngOnChanges() {
+    // Clone the employee object to avoid mutating the parent directly
+    this.editableEmployee = this.employee ? { ...this.employee } : null;
   }
 
-  modalClose(){
-    this.isOpen=false;
+  onClose() {
+    this.close.emit();
   }
 
-  
+  onSave() {
+    if (!this.editableEmployee) return;
 
+    // Simple validation
+    if (!this.editableEmployee.roles?.trim()) {
+      alert('Roles cannot be empty');
+      return;
+    }
+    if (!['active', 'inactive'].includes(this.editableEmployee.status)) {
+      alert('Status must be active or inactive');
+      return;
+    }
 
+    // Emit updated employee
+    this.save.emit(this.editableEmployee);
+    this.onClose();
+  }
 }
